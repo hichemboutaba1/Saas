@@ -52,6 +52,15 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', name: 'DevisPro API' });
 });
 
-app.listen(PORT, () => {
+// Servir le frontend build en production
+const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
+if (require('fs').existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+}
+
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`DevisPro API running on http://localhost:${PORT}`);
 });

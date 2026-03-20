@@ -1,7 +1,8 @@
 import axios from 'axios';
 
+// Utilise /api en relatif (fonctionne avec le proxy Vite en dev et en production)
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_URL || '/api',
 });
 
 // Ajouter le token JWT à chaque requête
