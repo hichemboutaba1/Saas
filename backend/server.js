@@ -53,11 +53,15 @@ app.get('/api/health', (req, res) => {
 });
 
 // Servir le frontend build en production
+// Cherche d'abord à la racine du repo, puis dans frontend/dist
+const rootDir = path.join(__dirname, '..');
 const frontendDist = path.join(__dirname, '..', 'frontend', 'dist');
-if (require('fs').existsSync(frontendDist)) {
-  app.use(express.static(frontendDist));
+const staticDir = require('fs').existsSync(path.join(rootDir, 'index.html')) ? rootDir : frontendDist;
+
+if (require('fs').existsSync(path.join(staticDir, 'index.html'))) {
+  app.use(express.static(staticDir));
   app.get('*', (req, res) => {
-    res.sendFile(path.join(frontendDist, 'index.html'));
+    res.sendFile(path.join(staticDir, 'index.html'));
   });
 }
 
